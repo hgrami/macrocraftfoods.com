@@ -26,15 +26,15 @@
 <article class="doc">
 <h1>MacroCraft privacy policy</h1>
 
-<p><strong>Last updated:</strong> 1 October 2026<br>
+<p><strong>Last updated:</strong> 24 November 2026<br>
 <strong>Contact:</strong> support@macrocraftfoods.com</p>
 
 <h2>The short version</h2>
 
 <p>MacroCraft has no account, no app server and no analytics. Your food log, your weigh-ins and everything derived
 from them are stored on your phone, encrypted, and are not sent anywhere. Three things reach the internet, all
-of them narrow, and two of them only when you ask: a barcode lookup, a recipe page you paste, and a check for
-an app update. Nothing about your health is part of any of them.</p>
+of them narrow, and two of them only when you ask: a product lookup, by barcode or by name, a recipe page you
+paste, and a check for an app update. Nothing about your health is part of any of them.</p>
 
 <p>We — the developer of MacroCraft — cannot see your data. There is nowhere for it to arrive.</p>
 
@@ -49,6 +49,7 @@ and never leaves it.</p>
 <tr><td>Food and drink you log</td><td>Items, amounts, times, and a frozen nutrition snapshot per entry.</td></tr>
 <tr><td>Weigh-ins and trend weight</td><td>Each reading, its source, and the smoothed trend derived from them.</td></tr>
 <tr><td>Body fat, fat mass and lean mass</td><td>Readings you enter or that come from a health app, with the instrument each came from.</td></tr>
+<tr><td>Body measurements</td><td>Tape measurements you enter, by site and side, such as your waist or each upper arm.</td></tr>
 <tr><td>Daily step counts</td><td>Read from a health app to inform the energy estimate.</td></tr>
 <tr><td>Sex, date of birth, height and usual activity</td><td>Used to estimate resting energy before the app has learned from your own data.</td></tr>
 <tr><td>Goals, programs and weekly check-ins</td><td>Target weight, rate, calorie and macro targets, and what each check-in decided.</td></tr>
@@ -103,17 +104,29 @@ entries is offered when you reset the app, and it is optional.</p>
 <p>Three things, and nothing else. There is no analytics SDK, no crash reporter and no advertising identifier.</p>
 
 <p><strong><code>world.openfoodfacts.org</code></strong> — when you scan a barcode MacroCraft does not already know, it asks Open Food
-Facts about that barcode. The request necessarily reveals the barcode and your IP address to that service.
-The answer is cached on your phone so the same product is never looked up twice. Turning on <strong>Strict Offline</strong>
-in Settings stops this entirely.</p>
+Facts about that barcode. The request necessarily reveals the barcode and your IP address to that service, and
+names the language your device is set to, so that the product's name can come back in it. The answer is
+cached on your phone so the same product is never looked up twice.</p>
+
+<p><strong><code>search.openfoodfacts.org</code></strong> — Open Food Facts' search service, asked when you press <strong>Search products
+online</strong> under a food search. That request carries the words you searched for, the country and language your
+device is set to, and your IP address. It is sent only when you press that row, never while you type; searching
+your own foods and the bundled database happens on your phone. The results are not kept. A product you pick is
+then read by its barcode from <code>world.openfoodfacts.org</code>, exactly as if you had scanned it, and cached.</p>
+
+<p>Turning on <strong>Strict Offline</strong> in Settings stops both entirely.</p>
 
 <p><strong>A web address you type</strong> — if you paste a recipe URL and ask MacroCraft to read it, MacroCraft fetches that
 page from the site you chose. Nothing about you is added to the request beyond what any browser sends.
 <strong>Strict Offline</strong> stops this too.</p>
 
-<p><strong><code>u.expo.dev</code></strong> — a release build checks for an app update on launch. That request carries the app's runtime
-version, platform and release channel, and necessarily your IP address. It carries no personal data and no
-identifier of you.</p>
+<p><strong><code>u.expo.dev</code></strong> — a release build asks whether there is an app update when it opens, when you come back to
+it, and when you press <em>Check for an update</em> on the About screen. That request carries the app's runtime
+version, platform and release channel, which update the app is running, and necessarily your IP address. It
+also carries a random identifier that the update library creates for this installation. It is not derived
+from you or your device and is not linked to anything in your log. If an update stopped the app from
+starting, the next request also carries the technical error message, cut to 1,024 characters, so that a
+broken update can be withdrawn. The files of an update are then downloaded from <code>assets.eascdn.net</code>.</p>
 
 <p>Your food, your weights, your body composition, your goals and your profile are part of none of these
 requests.</p>
@@ -186,6 +199,7 @@ cloud backup by default.</p>
 <tbody>
 <tr><td>Portable backup (.mcbackup)</td><td>AES-256-GCM, keyed from a recovery key only you hold</td><td>everything stored on the device except this device's own bookkeeping about a health store</td></tr>
 <tr><td>CSV and JSON export</td><td>no — plain text</td><td>the tables you chose, or in JSON everything the CSVs hold plus recipes, goals and your profile</td></tr>
+<tr><td>Recipes file</td><td>no — plain text</td><td>your recipes and the foods they use, so they can be read into MacroCraft on this or another device</td></tr>
 <tr><td>Diagnostics bundle</td><td>no — plain text</td><td>versions, states and row counts. No food, no weights, no names, nothing you typed</td></tr>
 </tbody></table></div>
 
@@ -218,7 +232,7 @@ and licences</strong>:</p>
 <ul>
   <li><strong>Health Canada — Canadian Nutrient File</strong>, under the Open Government Licence – Canada.</li>
   <li><strong>USDA FoodData Central</strong>, released under CC0 1.0.</li>
-  <li><strong>Open Food Facts</strong>, whose database is ODbL 1.0, whose contents are DbCL and whose text is CC BY-SA 3.0. MacroCraft queries it for barcodes and caches individual products locally; it does not redistribute the database.</li>
+  <li><strong>Open Food Facts</strong>, whose database is ODbL 1.0, whose contents are DbCL and whose text is CC BY-SA 3.0. MacroCraft queries it for barcodes and for product names you search, and caches individual products locally; it does not redistribute the database.</li>
 </ul>
 
 <h2>This website</h2>
